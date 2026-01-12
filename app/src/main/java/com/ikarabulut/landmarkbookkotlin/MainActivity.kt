@@ -6,6 +6,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.ikarabulut.landmarkbookkotlin.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -34,6 +35,12 @@ class MainActivity : AppCompatActivity() {
         landmarkList.add(eiffel)
         landmarkList.add(londonBridge)
 
+        val landmarkAdapter = LandmarkAdapter(landmarkList)
+        binding.recyclerView.layoutManager = LinearLayoutManager(this@MainActivity)
+        binding.recyclerView.adapter = landmarkAdapter
+
+        /*
+        //ListView Kullanımı
         //Adaptor: Layout & Data
         val adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,landmarkList.map { landmark -> landmark.name })
         binding.listView.adapter = adapter
@@ -43,6 +50,8 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
         binding.listView.setPadding(0,250,0,0)
+        */
+
 
     }
 }
