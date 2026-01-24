@@ -19,6 +19,7 @@ class LandmarkAdapter(val landmarkList: ArrayList<Landmark>) : RecyclerView.Adap
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, DetailsActivity::class.java)
             intent.putExtra("landmark", landmarkList.get(position))
+            //MySingleton.selectedLandMark = landmarkList.get(position)
             holder.itemView.context.startActivity(intent)
         }
     }
